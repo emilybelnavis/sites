@@ -29,3 +29,18 @@
 .birthday-dinner p{margin:.3rem 0}
 @media(max-width:850px){.atlas-details{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.atlas-overview,.atlas-details{grid-template-columns:1fr}.atlas-leg .atlas-image img{aspect-ratio:auto}.atlas-key{gap:.25rem}.atlas-key li{width:100%}}
+
+/* Three walking maps, one atlas card. */
+.photo-spots header{margin:0 0 .55rem}
+.spot-one{--spot:#a9ef83}.spot-two{--spot:#67e1d2}.spot-three{--spot:#ffd38a}
+.photo-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.22rem;margin:.6rem 0 .72rem}
+.photo-tabs button{min-height:3rem;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid var(--line);border-bottom:2px solid var(--line);background:transparent;color:var(--muted);font: .82rem/1.23 var(--mono);padding:.32rem .1rem;white-space:nowrap}
+.photo-tabs button:hover{background:#ffffff0a}
+.photo-tabs button[aria-selected="true"]{border-bottom-color:var(--spot);background:#ffffff0b;color:var(--spot)}
+.photo-panel .atlas-image img{aspect-ratio:900/620;object-fit:contain}
+.photo-title{color:var(--spot);font-weight:650;margin:.68rem 0 .2rem}
+.photo-meta{display:grid;gap:.12rem;margin:.2rem 0 .5rem;color:var(--muted);font:.86rem/1.4 var(--mono)}
+.photo-panel p:not(.photo-title):not(.photo-meta){margin:.42rem 0 .7rem}
+.photo-key{margin:.7rem 0 !important}
+
+.itinerary-menu div{left:0;right:auto}

@@ -27,3 +27,21 @@ for(const button of dayButtons)button.addEventListener('click',()=>{
 });
 replay?.addEventListener('click',celebrate);
 if(document.querySelector('.day.birthday[aria-pressed=true]'))celebrate();
+
+const navDisclosures = [...document.querySelectorAll('.top nav details')];
+for (const menu of navDisclosures) {
+ menu.addEventListener('toggle', () => {
+  if (menu.open) for (const other of navDisclosures) if (other !== menu) other.open = false;
+ });
+ menu.addEventListener('click', event => {
+  if (event.target.closest('a')) menu.open = false;
+ });
+ menu.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+   event.preventDefault(); menu.open = false; menu.querySelector('summary').focus();
+  }
+ });
+}
+document.addEventListener('click', event => {
+ for (const menu of navDisclosures) if (menu.open && !menu.contains(event.target)) menu.open = false;
+});
