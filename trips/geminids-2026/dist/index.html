@@ -1,13 +1,63 @@
 <!doctype html>
-<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c151b"><title>Torrance Barrens Packlist</title>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f6fb"><title>Torrance Barrens Packlist</title>
 <style>
-*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0c151b;--card:#15222a;--border:#354751;--ink:#f4efe6;--muted:#b9c7cd;--hot:#ffc08f} body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif} main{max-width:49rem;margin:auto;padding:2rem 1rem 4rem}
-.hero{padding:1.4rem;background:linear-gradient(150deg,#233540,#16252b 56%,#342823);border:1px solid var(--border);border-radius:1.35rem}.kicker,.tag{font-size:.875rem;font-weight:750;letter-spacing:.07em;color:var(--hot)} h1{font-size:clamp(2.1rem,7vw,3.7rem);line-height:1.04;margin:.55rem 0 1rem;letter-spacing:-.06em} h2{font-size:1.25rem;margin:0} p{margin:.35rem 0;color:var(--muted)} .times{list-style:none;display:grid;gap:.35rem;padding:0;margin:1rem 0 .65rem}.times strong{display:inline-block;margin-right:.4rem}.hotel{font-size:.93rem} a{color:#ffc89e;text-underline-offset:3px}
-.tools{position:sticky;top:0;z-index:2;margin:.8rem 0;background:var(--bg);border-bottom:1px solid var(--border);padding:.6rem 0 .75rem}.toolrow{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}.actions{display:flex;gap:.5rem} button{font:inherit;cursor:pointer;color:var(--ink);background:#1b2b33;border:1px solid #526671;min-height:44px;border-radius:.65rem;padding:.45rem .7rem} button[aria-pressed=true]{color:#21160f;background:var(--hot);border-color:var(--hot)} button:disabled{opacity:.55;cursor:default} progress{margin-top:.4rem;width:100%;height:.63rem;accent-color:var(--hot);display:block}
-section{margin-top:1rem;border:1px solid var(--border);border-radius:1rem;background:var(--card);overflow:hidden} header{padding:.9rem 1rem .75rem} header .title{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem} header p,.count{font-size:.9rem}.count{color:var(--hot);white-space:nowrap}label.task{cursor:pointer;display:flex;align-items:flex-start;gap:.75rem;border-top:1px solid var(--border);padding:.72rem 1rem;min-height:48px}label.task:hover{background:#1e303a}label.task:has(input:checked) strong{text-decoration:line-through;color:var(--muted)}input[type=checkbox]{accent-color:var(--hot);width:1.22rem;height:1.22rem;margin:.18rem 0 0;flex:none}.detail{display:block;color:var(--muted);font-size:.94rem;margin-top:.1rem}.option{background:#1a2a32}.only{font-size:.84rem;color:var(--hot)} [hidden]{display:none!important}.foot{font-size:.9rem;margin-top:1rem} :focus-visible{outline:2px solid var(--hot);outline-offset:3px} #empty{padding:.7rem 0}
-@media(max-width:390px){.hero{padding:1.1rem}.toolrow{justify-content:space-between}.actions{gap:.35rem}button{padding:.35rem .55rem}}
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --canvas:#f5f6fb;--surface:#fff;--ink:#1b2233;--muted:#4b566d;
+  --accent:#4347ac;--accent-strong:#35388d;--tint:#eaebff;--line:#e4e7f0;
+  font:1rem/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse 55rem 30rem at 50% 1rem,#e9eaff 0,transparent 85%),var(--canvas)}
+main{width:min(100%,57rem);margin:auto;padding:2.3rem clamp(1rem,4vw,2rem) 4rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.35rem,4.8vw,2.6rem);border:1px solid #fff;border-radius:2rem;background:linear-gradient(135deg,#fcfcff 12%,#ececfe 76%,#e7f0ff);box-shadow:0 18px 40px -28px #565b9b77}
+.kicker{position:relative;display:inline-block;margin:0;color:var(--accent-strong);font-size:.875rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+h1{position:relative;font-size:clamp(2.45rem,6.8vw,4.55rem);line-height:1;letter-spacing:-.067em;font-weight:760;margin:.65rem 0 1.45rem;text-wrap:balance}
+.orbit{position:absolute;z-index:-1;top:-5rem;right:-2.6rem;width:min(55%,27rem);height:auto;color:#777bd8;pointer-events:none;opacity:.53}
+.times{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;padding:0;margin:0 0 1rem}
+.times li{padding:.7rem .85rem;border-radius:1rem;background:#ffffffa8;border:1px solid #fff;color:var(--muted);font-size:.9rem}
+.times strong{display:block;color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
+p{margin:.3rem 0;color:var(--muted)}
+.hotel{font-size:.9rem;line-height:1.45}.hotel strong{color:var(--ink)}
+a{color:var(--accent-strong);text-underline-offset:3px}
+.tools{position:sticky;top:.5rem;z-index:2;margin:1.1rem 0;padding:.7rem .8rem;border:1px solid #fff;border-radius:1.35rem;background:#fdfdfff5;box-shadow:0 8px 24px -13px #4b508859}
+@supports(backdrop-filter:blur(18px)){.tools{background:#fdfdffe8;backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%)}}
+.toolrow{display:flex;align-items:center;justify-content:space-between;gap:.4rem .75rem;flex-wrap:wrap}
+#total{padding-inline:.2rem;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:.3rem;align-items:center}
+button{font:inherit;font-size:.9rem;font-weight:660;cursor:pointer;color:var(--accent-strong);background:transparent;border:1px solid transparent;min-height:44px;border-radius:999px;padding:.4rem .82rem;touch-action:manipulation}
+#filter{background:var(--tint);border-color:#e0e2fc}
+#filter[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+button:not(:disabled):hover{box-shadow:inset 0 0 0 999px #4c50ae12}
+button:disabled{color:#6d7588;cursor:default}
+progress{appearance:none;-webkit-appearance:none;margin:.52rem 0 .16rem;width:100%;height:.43rem;border:none;border-radius:999px;display:block;overflow:hidden;background:#e6e7fa;color:var(--accent)}
+progress::-webkit-progress-bar{background:#e6e7fa;border-radius:999px}
+progress::-webkit-progress-value{background:var(--accent);border-radius:999px}
+progress::-moz-progress-bar{background:var(--accent);border-radius:999px}
+section{margin-top:1rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--surface);box-shadow:0 6px 22px -15px #30356745}
+header{padding:1rem clamp(.9rem,3.4vw,1.45rem) .82rem}
+header .title{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+h2{font-size:clamp(1.2rem,3vw,1.5rem);line-height:1.2;letter-spacing:-.037em;margin:0}
+header p{font-size:.9rem}
+.count{padding:.15rem .64rem;border-radius:999px;background:#eeeffd;color:var(--accent-strong);font-size:.875rem;font-weight:680;font-variant-numeric:tabular-nums;white-space:nowrap}
+label.task{cursor:pointer;display:flex;align-items:flex-start;gap:.78rem;border-top:1px solid var(--line);padding:.82rem clamp(.9rem,3.4vw,1.45rem);min-height:52px;touch-action:manipulation}
+label.task:last-child{border-radius:0 0 1.46rem 1.46rem}
+@media(hover:hover){label.task:hover{background:#f3f4ff}}
+label.task:has(input:checked){background:#f6f6fd}
+label.task:has(input:checked) strong{text-decoration:line-through;color:var(--muted)}
+input[type=checkbox]{accent-color:var(--accent);width:1.24rem;height:1.24rem;margin:.15rem 0 0;flex:none}
+.detail{display:block;color:var(--muted);font-size:.94rem;margin-top:.16rem}
+.option{background:#f9f9ff}.only{display:inline-block;color:var(--accent-strong);font-weight:750;font-size:.78rem;letter-spacing:.05em;margin-bottom:.18rem}
+[hidden]{display:none!important}.foot{font-size:.9rem;margin:1rem .2rem 0}
+:focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px}
+#empty{padding:.85rem 1rem;border-radius:1rem;color:var(--accent-strong);background:var(--tint);font-weight:650}
+@media(max-width:560px){
+  main{padding-top:1rem}.hero{border-radius:1.65rem}.orbit{top:-1.35rem;right:-2.05rem;width:64%;opacity:.34}
+  .kicker{letter-spacing:.035em}.times{grid-template-columns:1fr;gap:.35rem}.times li{display:grid;grid-template-columns:6rem 1fr;align-items:baseline;gap:.25rem;padding:.44rem .65rem}.times strong{font-size:.92rem}.hotel{margin-top:.8rem}
+}
+@media(max-width:370px){.tools{padding:.5rem}.actions{gap:0}button{padding-inline:.54rem}#total{font-size:.9rem}}
 </style></head>
-<body><main><div class="hero"><div class="kicker">DEC 12–13, 2026 · WINTER ASTROPHOTOGRAPHY</div><h1>Torrance Barrens<br>Packlist</h1><ul class="times"><li><strong>Sat 1 p.m.</strong> Leave Toronto, approximately</li><li><strong>Sat 3 p.m.</strong> Hotel check-in opens</li><li><strong>Sun 11 a.m.</strong> Hotel checkout</li></ul><p class="hotel">Howard Johnson by Wyndham Gravenhurst<br>1165 Muskoka Rd South, Gravenhurst</p></div>
+<body><main><div class="hero"><svg class="orbit" viewBox="0 0 400 310" fill="none" aria-hidden="true"><circle cx="258" cy="118" r="116" stroke="currentColor"/><circle cx="258" cy="118" r="94" stroke="currentColor" stroke-dasharray="2 7"/><circle cx="258" cy="118" r="72" stroke="currentColor"/><ellipse cx="253" cy="134" rx="165" ry="39" transform="rotate(-31 253 134)" stroke="currentColor"/><path d="M258 81c-19 11-19 39 2 49 10 5 22 3 30-5-25 3-41-22-32-44Z" fill="currentColor" opacity=".62"/><path d="M130 74v20m-10-10h20M326 188v22m-11-11h22M302 47v12m-6-6h12" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><circle cx="189" cy="47" r="3" fill="currentColor"/><circle cx="161" cy="212" r="3" fill="currentColor"/><circle cx="314" cy="85" r="2" fill="currentColor"/></svg><div class="kicker">DEC 12–13, 2026 · WINTER ASTROPHOTOGRAPHY</div><h1>Torrance Barrens<br>Packlist</h1><ul class="times"><li><strong>Sat 1 p.m.</strong> Leave Toronto, approximately</li><li><strong>Sat 3 p.m.</strong> Hotel check-in opens</li><li><strong>Sun 11 a.m.</strong> Hotel checkout</li></ul><p class="hotel"><strong>Howard Johnson by Wyndham Gravenhurst</strong><br>1165 Muskoka Rd South, Gravenhurst</p></div>
 <div class="tools"><div class="toolrow"><strong id="total" aria-live="polite"></strong><div class="actions"><button id="filter" aria-pressed="false">Remaining only</button><button id="reset" type="button">Reset</button></div></div><progress id="progress" aria-label="Packing progress" max="1" value="0"></progress></div>
 <p id="empty" role="status" hidden>Everything essential is checked off.</p><div id="list"></div><p class="foot" id="saveNote">Checks save in this browser on this device. Optional gear does not affect the progress count.</p><p class="foot">Before departure: <a href="https://www.muskoka.on.ca/roads">Muskoka road conditions</a> · <a href="https://www.cleardarksky.com/c/TrrcBrrnsDSPONkey.html">Torrance sky forecast</a></p></main>
 <script>
