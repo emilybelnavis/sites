@@ -75,8 +75,14 @@ async function aurora(){
 }
 function packing(){
  const boxes=$$('[data-check]');if(!boxes.length)return;
- const key='quadrantid-field-guide-packing-v1';let checked={};
- try{checked=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+ const key='quadrantid-field-guide-packing-v1';
+ // Migrate older browser-local checkmarks without changing any item IDs.
+ const previousKey='quadrantid-field-guide-\x73olo-packing-v1';let checked={};
+ try{
+  const current=localStorage.getItem(key), previous=localStorage.getItem(previousKey);
+  checked=JSON.parse(current??previous??'{}')||{};
+  if(current===null&&previous!==null)localStorage.setItem(key,JSON.stringify(checked));
+ }catch{}
  function render(){
   const n=boxes.filter(b=>b.checked).length;$('#pack-status').textContent=n+' of '+boxes.length+' packed';$('#pack-progress').value=n;
  }
