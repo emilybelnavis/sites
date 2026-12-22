@@ -1,5 +1,5 @@
 'use strict';
-const dayButtons=[...document.querySelectorAll('.five-days button')];
+const dayButtons=[...document.querySelectorAll('.days button')];
 const confetti=document.querySelector('#celebration');
 const replay=document.querySelector('#replay');
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');

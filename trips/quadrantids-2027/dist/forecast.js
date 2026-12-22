@@ -1,7 +1,7 @@
 'use strict';
 const $=(s,p=document)=>p.querySelector(s);
 const $$=(s,p=document)=>Array.from(p.querySelectorAll(s));
-const seq=['2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06'];
+const seq=['2027-01-02','2027-01-03','2027-01-04','2027-01-05'];
 const fmtDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',month:'short',day:'numeric'});
 const fmtHour=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const localISO = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -46,7 +46,7 @@ async function weather(){
   const data=await json('https://api.open-meteo.com/v1/forecast?'+params);
   if(!Array.isArray(data?.hourly?.time))throw Error('No forecast series');
   const count=$$('.weather article').map(c=>formatDay(c,data.hourly,data.daily)).filter(Boolean).length;
-  status.textContent=count?'GFS loaded at '+new Date().toLocaleString('en-CA',{timeZone:'America/Toronto'})+' Toronto time · '+count+' of 5 trip dates in model range.':'Trip dates are outside the current GFS window. Check closer to Jan 2.';
+  status.textContent=count?'GFS loaded at '+new Date().toLocaleString('en-CA',{timeZone:'America/Toronto'})+' Toronto time · '+count+' of '+seq.length+' trip dates in model range.':'Trip dates are outside the current GFS window. Check closer to Jan 2.';
  }catch{status.textContent='The GFS feed could not be loaded. Use the forecast links below and refresh later.';$$('.wx-state').forEach(n=>n.textContent='Forecast unavailable');}
 }
 function auroraTile(parent,day,label){
@@ -59,9 +59,11 @@ async function aurora(){
  try{
  const raw=await json('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json');
  if(!Array.isArray(raw))throw Error('No Kp data');
- const rows=raw.slice(1).flatMap(row=>{
-   if(!Array.isArray(row)||String(row[2]).toLowerCase()!=='predicted'||row[1]==null||row[1]==='')return [];
-   const d=u(row[0]),kp=Number(row[1]);
+ const rows=raw.flatMap(row=>{
+   // NOAA supplies named fields now. Older feeds used a header and positional rows.
+   const [time,value,kind]=Array.isArray(row)?row:[row?.time_tag,row?.kp,row?.observed];
+   if(typeof time!=='string'||String(kind).toLowerCase()!=='predicted'||value==null||value==='')return [];
+   const d=u(time),kp=Number(value);
    return Number.isFinite(+d)&&Number.isFinite(kp)?[{d,kp,day:localISO.format(d)}]:[];
  });
  for(const day of seq){
