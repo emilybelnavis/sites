@@ -71,6 +71,14 @@ h3{font-size:1.01rem;margin:0 0 .4rem;letter-spacing:-.014em}
 .timeline li{display:grid;grid-template-columns:5.05rem minmax(0,1fr);gap:.5rem;padding:.68rem 0;border-top:1px solid #e2e5f1}
 .timeline li>span{font-variant-numeric:tabular-nums;color:var(--accent-strong);font-size:.9rem;font-weight:720}
 .timeline p,.leg p{font-size:.9rem;line-height:1.45;margin:.2rem 0 0}
+.moon-card{margin:0 clamp(.75rem,3vw,1.45rem) 1.1rem;background:var(--tint)}
+.moon-card header p{font-size:.9rem;margin:.2rem 0 0}
+.moon-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.75rem 0}
+.moon-stats div{background:#fff9;border-radius:.78rem;padding:.52rem .65rem}
+.moon-stats dt{font-size:.875rem;color:var(--muted)}
+.moon-stats dd{margin:.15rem 0 0;color:var(--accent-strong);font-weight:750;font-variant-numeric:tabular-nums}
+.moon-card footer{font-size:.875rem}
+@media(max-width:680px){.moon-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .map-figure{margin:0 clamp(.75rem,3vw,1.45rem) 1rem;border:1px solid #dce4ef;border-radius:1.13rem;overflow:hidden;background:#eef3f6}
 .drive-map{display:block;width:100%;max-height:365px}
 .map-label,.map-sub{font-size:17px;font-weight:750;fill:#202a40;paint-order:stroke;stroke:#eef3f6;stroke-width:3.5px;stroke-linejoin:round}
@@ -95,6 +103,16 @@ figcaption i{display:inline-block;width:1.2rem;height:0}.key-main{border-top:3px
 <section class="trip-panel" id="itinerary" aria-labelledby="itinerary-title"><header><div class="kicker">Weekend plan</div><h2 id="itinerary-title">Itinerary</h2><p>All times local (EST). The evening plan depends on the sky and roads.</p></header><div class="day-grid">
 <div class="day"><h3>Saturday, Dec 12</h3><ol class="timeline"><li><span>~1 p.m.</span><div><strong>Leave Toronto</strong><p>Allow about two hours for the highway drive, plus any weather, traffic or stops.</p></div></li><li><span>3 p.m.</span><div><strong>Hotel check-in opens</strong><p>Howard Johnson by Wyndham Gravenhurst, 1165 Muskoka Road South. Drop off the overnight bag and check the camera kit.</p></div></li><li><span>~4 p.m.</span><div><strong>Head to the Barrens if conditions are good</strong><p>Suggested departure for some daylight at the main lot. If Southwood Road or the lot is unsafe, stay in town.</p></div></li><li><span>After dark</span><div><strong>Shoot, then return to the hotel</strong><p>Start wide and switch to the telephoto if the sky cooperates. Set a check-in and return time before losing signal.</p></div></li></ol></div>
 <div class="day"><h3>Sunday, Dec 13</h3><ol class="timeline"><li><span>Morning</span><div><strong>Breakfast and gear sweep</strong><p>Check the room, outlets and memory cards before leaving.</p></div></li><li><span>11 a.m.</span><div><strong>Hotel checkout</strong><p>Head toward Toronto on Highway 11 south and 400 south, or follow the fastest live route.</p></div></li></ol></div>
+</div>
+<div class="day moon-card" id="moon" role="region" aria-labelledby="moon-title">
+<header><h3 id="moon-title">Moon at Torrance Barrens · Saturday, Dec 12</h3><p>Waxing crescent. For moon-free exposures, aim for after 7:49 p.m. if the sky is clear.</p></header>
+<dl class="moon-stats">
+<div><dt>Illumination at transit</dt><dd>12.5%</dd></div>
+<div><dt>Moonrise</dt><dd><time datetime="2026-12-12T10:38:00-05:00">10:38 a.m.</time></dd></div>
+<div><dt>Moonset</dt><dd><time datetime="2026-12-12T19:49:00-05:00">7:49 p.m.</time></dd></div>
+<div><dt>Transit elevation</dt><dd>22.8° at 3:10 p.m.</dd></div>
+</dl>
+<footer>Local time (EST) · <a href="https://www.timeanddate.com/moon/@6167891?month=12&amp;year=2026">Torrance Barrens moon data</a></footer>
 </div></section>
 <section class="trip-panel" id="drive" aria-labelledby="drive-title"><header><div class="kicker">Toronto to Muskoka</div><h2 id="drive-title">Drive map</h2><p>Plan on 401 → 400 north → 11 north, the main toll-free highway route. Open live directions at departure for the quickest route from your actual starting point.</p></header>
 <figure class="map-figure"><svg class="drive-map" viewBox="0 0 520 365" role="img" aria-labelledby="route-title route-desc"><title id="route-title">Drive map: Toronto to Gravenhurst and Torrance Barrens</title><desc id="route-desc">Highways 401, 400 and 11 to the hotel, then Muskoka Road 169 via Torrance and Southwood Road to the main parking lot. Schematic, not to scale.</desc>
