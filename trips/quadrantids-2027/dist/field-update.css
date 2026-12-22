@@ -44,3 +44,5 @@
 .photo-key{margin:.7rem 0 !important}
 
 .itinerary-menu div{left:0;right:auto}
+
+.hero #hero-title{font-size:clamp(2.65rem,8.55vw,7.1rem)}
