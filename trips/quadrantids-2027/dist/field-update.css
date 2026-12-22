@@ -45,4 +45,4 @@
 
 .itinerary-menu div{left:0;right:auto}
 
-.hero #hero-title{font-size:clamp(2.65rem,8.55vw,7.1rem)}
+.hero #hero-title{font-size:clamp(2.65rem,8.55vw,7.1rem);line-height:1.06;letter-spacing:-.022em;font-kerning:normal;margin-block:.10em .17em}
